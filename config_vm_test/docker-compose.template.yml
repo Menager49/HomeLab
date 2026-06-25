@@ -1,0 +1,25 @@
+services:
+  web-http:
+    image: nginx:alpine
+    container_name: web-http
+    restart: unless-stopped
+    profiles:
+      - http
+    ports:
+      - "80:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./http.conf:/etc/nginx/conf.d/default.conf:ro
+
+
+  web-https:
+    image: nginx:alpine
+    container_name: web-https
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./cert.pem:/etc/nginx/cert.pem:ro
+      - ./key.pem:/etc/nginx/key.pem:ro
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "443:442"
+    restart: unless-stopped

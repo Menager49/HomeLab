@@ -1,0 +1,18 @@
+# Secrets
+.env
+
+# Fichiers générés à partir des *.template.yml par deploy.sh
+/config/config.yml
+/config/traefik/traefik_config.yml
+/config/traefik/dynamic_config.yml
+
+# Compose : copie locale rendue depuis docker-compose.template.pangolin.yml
+/docker-compose.yml
+
+# Artefacts téléchargés/générés par deploy.sh
+/config/traefik/ban.html
+
+# Données runtime
+/config/letsencrypt/
+/config/crowdsec/db/
+/config/traefik/logs/

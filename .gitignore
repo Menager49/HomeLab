@@ -1,0 +1,31 @@
+# ============================================================
+#  .gitignore racine — dépôt Homelab (tutoriel public)
+#  Voir aussi config_pangolin/.gitignore (générés + secrets Pangolin).
+# ============================================================
+
+# --- Outils / éditeurs (config locale, hors sujet) ---
+.claude/
+.obsidian/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+*~
+
+# --- Secrets (défense en profondeur, tout le dépôt) ---
+# Ne jamais committer un .env ; seuls les *.env.example sont suivis.
+.env
+*/.env
+**/.env
+!.env.example
+!**/.env.example
+
+# --- Certificats / clés (générés sur les hôtes) ---
+*.pem
+*.key
+*.crt
+
+# --- Copies de compose rendues depuis les templates ---
+# Seuls les *.template.* sont versionnés ; la copie finale est locale à l'hôte.
+docker-compose.yml
+**/docker-compose.yml

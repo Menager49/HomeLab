@@ -1,0 +1,37 @@
+# To see all available options, please visit the docs:
+# https://docs.pangolin.net/
+#
+# /!\ Fichier TEMPLATE : généré en config.yml par deploy.sh (envsubst).
+#     Ne pas éditer config.yml directement, modifier ce template + le .env.
+
+gerbil:
+    start_port: 51820
+    base_endpoint: "pangolin.${BASE_DOMAIN}"
+
+app:
+    dashboard_url: "https://pangolin.${BASE_DOMAIN}"
+    log_level: "info"
+    telemetry:
+        anonymous_usage: true
+
+domains:
+    domain1:
+        base_domain: "${BASE_DOMAIN}"
+        prefer_wildcard_cert: true
+        cert_resolver: "letsencrypt"
+
+server:
+    secret: "${PANGOLIN_SECRET}"
+    cors:
+        origins: ["https://pangolin.${BASE_DOMAIN}"]
+        methods: ["GET", "POST", "PUT", "DELETE", "PATCH"]
+        allowed_headers: ["X-CSRF-Token", "Content-Type"]
+        credentials: false
+    maxmind_db_path: "./config/GeoLite2-Country.mmdb"
+    maxmind_asn_path: "./config/GeoLite2-ASN.mmdb"
+
+flags:
+    require_email_verification: false
+    disable_signup_without_invite: true
+    disable_user_create_org: false
+    allow_raw_resources: true
